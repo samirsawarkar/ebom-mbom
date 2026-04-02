@@ -1,0 +1,15 @@
+[
+  {"item_code": "RM-001", "description": "Cold Rolled Steel Sheet 2mm", "qty": 45.0, "unit": "kg", "category": "mechanical"},
+  {"item_code": "RM-002", "description": "Aluminum Extrusion Profile 40x40", "qty": 12.0, "unit": "m", "category": "mechanical"},
+  {"item_code": "M-001", "description": "3-Phase Induction Motor 5.5kW", "qty": 1, "unit": "pcs", "category": "mechanical"},
+  {"item_code": "PC-001", "description": "Contactor Schneider LC1D25", "qty": 2, "unit": "pcs", "category": "power"},
+  {"item_code": "PC-002", "description": "Miniature Circuit Breaker 10A", "qty": 4, "unit": "pcs", "category": "power"},
+  {"item_code": "PC-003", "description": "PLC Siemens S7-1200 CPU 1214C", "qty": 1, "unit": "pcs", "category": "control"},
+  {"item_code": "PY-001", "description": "Gate Driver IC HCPL-3120", "qty": 6, "unit": "pcs", "category": "power_electronics"},
+  {"item_code": "PY-002", "description": "N-Channel MOSFET IRF540N", "qty": 12, "unit": "pcs", "category": "power_electronics"},
+  {"item_code": "WR-001", "description": "PVC Cable 1.5mm2 Red", "qty": 20.0, "unit": "m", "category": "wiring"},
+  {"item_code": "WR-002", "description": "Ferruled Wire Connector 1.5mm", "qty": 200, "unit": "pcs", "category": "wiring"},
+  {"item_code": "EN-001", "description": "IP54 Metal Enclosure 600x400x200", "qty": 1, "unit": "pcs", "category": "enclosure"},
+  {"item_code": "EN-002", "description": "DIN Rail 35mm 1m", "qty": 2, "unit": "pcs", "category": "enclosure"},
+  {"item_code": "PC-008", "description": "Cooling Fan 120mm", "qty": 1, "unit": "pcs", "category": "cooling"}
+]

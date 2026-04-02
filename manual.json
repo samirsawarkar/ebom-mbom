@@ -1,0 +1,42 @@
+{
+  "product": "ICP-2400 Control Panel",
+  "assemblies": [
+    {
+      "code": "CH-001",
+      "components": [
+        "SA-001",
+        "RM-020",
+        "RM-021",
+        "RM-022",
+        "SA-002",
+        "RM-030",
+        "RM-030",
+        "RM-040",
+        "RM-040"
+      ]
+    },
+    {
+      "code": "SA-001",
+      "components": [
+        "RM-001",
+        "RM-003",
+        "RM-003",
+        "PC-006",
+        "PC-006",
+        "PC-003",
+        "PC-001",
+        "PC-001",
+        "RM-050",
+        "RM-050"
+      ]
+    },
+    {
+      "code": "SA-002",
+      "components": [
+        "PC-003",
+        "RM-060",
+        "RM-060"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+item_code,description,qty,unit,category,parent
+RM-010,MS Sheet 2mm,2,kg,mechanical,FINAL
+RM-010,Mild Steel Sheet 2mm,2,kg,,FINAL
+PC-020,Circuit breaker 32A,1,units,power,FINAL
+PC-020,MCB 1P 32A,1,unit,,FINAL
+WR-020,Wire run,5000,mm,electrical,FINAL
+WR-020,Copper wire run,5,m,,FINAL

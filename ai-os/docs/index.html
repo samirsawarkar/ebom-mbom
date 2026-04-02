@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI OS — Complete Technical Guide</title>
+    <meta name="description" content="Complete technical documentation for AI OS. Flow charts, system architecture, VS Code/Cursor integration guide.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        code, pre, .code-block { font-family: 'JetBrains Mono', monospace; }
+        .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: white; }
+        .accent-blue { color: #3b82f6; }
+        .diagram-container { background: white; border: 2px solid #e2e8f0; border-radius: 8px; padding: 20px; overflow-x: auto; }
+        .code-block { background-color: #0f172a; color: #e2e8f0; border-radius: 8px; overflow-x: auto; padding: 1rem; font-size: 0.875rem; line-height: 1.5; }
+        .file-tree { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; }
+        .workflow-box { background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 1rem; margin: 1rem 0; border-radius: 4px; }
+        .integration-step { background: #fef3c7; border-left: 4px solid #f59e0b; padding: 1rem; margin: 1rem 0; border-radius: 4px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-button { padding: 0.5rem 1rem; background: #e2e8f0; border: none; cursor: pointer; border-radius: 4px 4px 0 0; margin-right: 0.5rem; font-weight: 600; }
+        .tab-button.active { background: #3b82f6; color: white; }
+        .mermaid { display: flex; justify-content: center; }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <!-- NAVIGATION -->
+    <nav class="bg-slate-900 text-white sticky top-0 z-50 border-b border-slate-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold">AI OS — Technical Guide</div>
+            <div class="space-x-6 text-sm hidden md:flex">
+                <a href="#architecture" class="hover:text-blue-400 transition">Architecture</a>
+                <a href="#setup" class="hover:text-blue-400 transition">Setup</a>
+                <a href="#execution" class="hover:text-blue-400 transition">Execution</a>
+                <a href="#integration" class="hover:text-blue-400 transition">VS Code/Cursor</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero py-20 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-5xl font-bold mb-4">AI OS</h1>
+            <p class="text-xl text-slate-300 mb-2">A structured multi-agent system for AI-assisted software development</p>
+            <p class="text-slate-400 text-sm mb-8">Technical documentation • Flow charts • System architecture • Integration guide</p>
+            <div class="flex gap-4">
+                <a href="#architecture" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded font-semibold transition">Learn Architecture</a>
+                <a href="https://github.com/samirsawarkar/ai-os" target="_blank" class="bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded font-semibold transition">GitHub Repo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. REPOSITORY STRUCTURE -->
+    <section class="py-16 px-4 sm:px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-6">1. Repository Structure</h2>
+            <div class="file-tree">
+ai-os/
+├── CONTEXT.md              # Project definition (scope + SCOPE LOCK)
+├── STATE.md                # Live execution state
+├── PROJECT_PLAN.md         # Feature sequence
+├── AGENTS.md               # 6-step boot + authority hierarchy
+├── START_SESSION_PROMPT.md # Session initialization
+├── MEMORY.md               # Decision history
+├── VERSION.md              # Evolution tracking
+├── EXECUTION_RULES.md      # Quality gates
+├── WORKFLOWS.md            # 5 execution loops
+├── COMMANDS.md             # Command reference
+├── RULES.md                # Code standards
+│
+├── agents/                 # 10 core agents (standardized)
+│   ├── planner.md          # Break tasks into sequence
+│   ├── architect.md        # System design + tech decisions
+│   ├── engineer.md         # Code implementation
+│   ├── reviewer.md         # Quality gates (6-point)
+│   ├── debugger.md         # Bug root cause + fix
+│   ├── optimizer.md        # Performance tuning (post-MVP)
+│   ├── security.md         # Auth + data protection
+│   ├── database.md         # Schema + migrations + queries
+│   ├── backend.md          # Business logic + services
+│   └── devops.md           # Docker + deployment
+│
+└── docs/index.html         # This page
+            </div>
+            <div class="mt-6 bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-sm"><span class="font-bold">23 files, ~500KB.</span> All markdown. Zero dependencies. Portable to any AI.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SYSTEM ARCHITECTURE -->
+    <section id="architecture" class="py-16 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">2. System Architecture</h2>
+            
+            <!-- Data Flow -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold mb-4">Data Flow Diagram</h3>
+                <div class="diagram-container">
+                    <div class="mermaid">
+graph LR
+    A["📥 INPUT<br/>CONTEXT.md<br/>STATE.md<br/>PROJECT_PLAN.md"] -->|6-Step Boot| B["⚙️ LOAD<br/>Authority Hierarchy<br/>Agent Selection"]
+    B -->|Route Task| C["👥 EXECUTE<br/>10 Agents<br/>Standardized Output"]
+    C -->|Output| D["📤 CODE<br/>Update<br/>STATE.md"]
+    D -->|Next Cycle| A
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Relationships -->
+            <div class="mb-12">
+                <h3 class="text-xl font-bold mb-4">File Dependency Graph</h3>
+                <div class="diagram-container">
+                    <div class="mermaid">
+graph TB
+    A["CONTEXT.md<br/>(Scope Lock)"] --> D["AGENTS.md<br/>(Boot + Authority)"]
+    B["STATE.md<br/>(Current Focus)"] --> D
+    C["START_SESSION_PROMPT.md<br/>(Init)"] --> D
+    D --> E["WORKFLOWS.md<br/>(Execution)"]
+    D --> F["10 Agents<br/>(Standardized)"]
+    E --> G["CODE OUTPUT"]
+    F --> G
+    G -->|Updates| B
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boot Sequence -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
+                <h3 class="text-lg font-bold mb-4">Boot Sequence (6 Steps) + Authority Hierarchy</h3>
+                <div class="code-block">
+BOOT SEQUENCE (Every Session):
+1. Read CONTEXT.md (project definition + scope lock)
+2. Read STATE.md (current phase + current focus)
+3. Read PROJECT_PLAN.md (if exists)
+4. Select active agents (auto-select based on task)
+5. Confirm Current Focus (from STATE.md)
+6. Execute ONLY current task
+
+AUTHORITY HIERARCHY (Conflict Resolution):
+1. CONTEXT.md → absolute authority (scope boundaries)
+2. STATE.md → current focus overrides suggestions
+3. planner → controls scope + sequence
+4. reviewer → can BLOCK with CRITICAL issues
+5. security → can BLOCK unsafe implementations
+6. engineer → executes only approved tasks
+7. optimizer → lowest priority (post-MVP only)
+
+Hard Rules:
+• Inactive agents = zero authority
+• Agents cannot override higher layer decisions
+• If conflict → follow hierarchy strictly
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CORE CONCEPTS -->
+    <section id="setup" class="py-16 px-4 sm:px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">3. Core Concepts & Files</h2>
+            
+            <!-- CONTEXT.md -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold mb-3 accent-blue">📋 CONTEXT.md (Project Definition + Scope Lock)</h3>
+                <div class="workflow-box">
+                    <p class="font-semibold mb-2">Purpose:</p>
+                    <p class="text-sm">Single source of truth. SCOPE LOCK prevents creep. AI reads every session. Mandatory enforcement.</p>
+                </div>
+                <div class="code-block">
+## SCOPE LOCK (MANDATORY)
+* This file defines what gets built.
+* If a request is not in CONTEXT.md, it does NOT get built.
+* Agents cannot expand scope without explicit user approval.
+
+## Project Name
+TodoAPI
+
+## Description
+REST API with JWT auth, PostgreSQL
+
+## Features (MVP - FIXED)
+- User registration + login
+- Create/read/delete todos
+- Deploy to Railway
+
+## Tech Stack
+FastAPI, PostgreSQL, JWT, Railway
+
+## Constraints
+- Solo developer
+- MVP in 5 days
+- $0 spend
+                </div>
+            </div>
+
+            <!-- STATE.md -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold mb-3 accent-blue">📊 STATE.md (Live Execution State)</h3>
+                <div class="workflow-box">
+                    <p class="font-semibold mb-2">Purpose:</p>
+                    <p class="text-sm">Updated EVERY agent action. Tracks phase, focus, completed work. Essential for continuity.</p>
+                </div>
+                <div class="code-block">
+## Current Phase
+Foundation (DB + Auth)
+
+## Current Focus
+Implement User model + migrations
+
+## Task Priority
+HIGH
+
+## Completed
+✅ Project setup
+✅ DB connection
+
+## Pending
+- User model + migrations
+- Register/login endpoints
+- Security review
+
+## Known Issues
+None
+                </div>
+            </div>
+
+            <!-- AGENTS.md -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold mb-3 accent-blue">🤖 AGENTS.md (Execution Engine & Routing)</h3>
+                <div class="workflow-box">
+                    <p class="font-semibold mb-2">Purpose:</p>
+                    <p class="text-sm">Master execution engine. 6-step boot sequence + 7-level authority hierarchy for conflict resolution.</p>
+                </div>
+                <div class="code-block">
+EXECUTION ENGINE:
+
+Boot: 6 steps (CONTEXT → STATE → PROJECT_PLAN → Auto-select → Confirm Focus → Execute)
+
+Authority Hierarchy (Conflict Resolution):
+  1. CONTEXT.md (scope authority - absolute)
+  2. STATE.md (current focus - overrides suggestions)
+  3. planner (scope + sequence)
+  4. reviewer (BLOCK on CRITICAL issues)
+  5. security (BLOCK on unsafe code)
+  6. engineer (execute only approved tasks)
+  7. optimizer (lowest priority, post-MVP only)
+
+Auto-Activation:
+  /plan   → planner
+  /build  → engineer + domain agents
+  /review → reviewer + security
+  /debug  → debugger
+                </div>
+            </div>
+
+            <!-- EXECUTION_RULES.md -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold mb-3 accent-blue">✅ EXECUTION_RULES.md (Quality Discipline)</h3>
+                <div class="workflow-box">
+                    <p class="font-semibold mb-2">Purpose:</p>
+                    <p class="text-sm">Enforces quality. No task completes without PASS verdict.</p>
+                </div>
+                <div class="code-block">
+6-POINT QUALITY GATE (ALL MUST PASS):
+
+✓ Minimal       - No unnecessary code
+✓ Correct       - Logic verified + tested
+✓ Necessary     - All features from CONTEXT.md
+✓ Scalable      - Performance acceptable
+✓ Compliant     - Security + auth passed
+✓ Simple        - Easy to maintain
+
+RESULT: PASS (merge) or BLOCKED (fix + retry)
+                </div>
+            </div>
+
+            <!-- START_SESSION_PROMPT.md -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold mb-3 accent-blue">🚀 START_SESSION_PROMPT.md (Session Boot)</h3>
+                <div class="workflow-box">
+                    <p class="font-semibold mb-2">Purpose:</p>
+                    <p class="text-sm">Session initialization. Copy → paste into AI chat to boot system every time.</p>
+                </div>
+                <div class="code-block">
+Boot AI-OS.
+
+1. Read /CONTEXT.md (project definition)
+2. Read /STATE.md (current focus)
+3. Read /PROJECT_PLAN.md (if exists)
+
+Confirm:
+- Project: [name from CONTEXT]
+- Current Focus: [from STATE.md]
+- Active Agents: [auto-selected]
+
+Ready. What's next?
+                </div>
+            </div>
+
+            <!-- MEMORY.md + VERSION.md -->
+            <div class="grid md:grid-cols-2 gap-6 mb-10">
+                <div>
+                    <h3 class="text-lg font-bold mb-3 accent-blue">🧠 MEMORY.md</h3>
+                    <div class="workflow-box">
+                        <p class="text-sm mb-2"><span class="font-semibold">Tracks:</span> Decisions, patterns, mistakes, constraints</p>
+                        <p class="text-sm"><span class="font-semibold">Updates:</span> After every session (mandatory step 11)</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-3 accent-blue">📌 VERSION.md</h3>
+                    <div class="workflow-box">
+                        <p class="text-sm mb-2"><span class="font-semibold">Tracks:</span> Evolution (v0.1.0 → v1.0.0)</p>
+                        <p class="text-sm"><span class="font-semibold">Updates:</span> When logic changes (mandatory step 11)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. EXECUTION FLOW -->
+    <section id="execution" class="py-16 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">4. Execution Flow & Workflows</h2>
+
+            <!-- Sequence Diagram -->
+            <div class="mb-12">
+                <h3 class="text-lg font-bold mb-4">Command Execution Sequence</h3>
+                <div class="diagram-container">
+                    <div class="mermaid">
+sequenceDiagram
+    participant User
+    participant AI as AI Assistant
+    participant Agents
+    participant Files
+
+    User->>AI: /plan
+    AI->>Files: Read STATE.md
+    Files-->>AI: Return current phase
+    AI->>Agents: Activate Planner
+    Agents->>AI: Return task sequence
+    AI-->>User: Display plan
+
+    User->>AI: /build
+    AI->>Files: Read STATE.md (Current Focus)
+    Files-->>AI: Return task
+    AI->>Agents: Activate Engineer
+    Agents->>AI: Generate code
+    AI-->>User: Code output
+    
+    User->>AI: /review
+    AI->>Agents: Activate Reviewer + Security
+    Agents->>AI: Run 6-point quality gate
+    AI-->>User: PASS or BLOCKED
+    
+    alt PASS
+        User->>AI: Continue
+    else BLOCKED
+        User->>AI: /debug [issue]
+    end
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent State Machine -->
+            <div class="mb-12">
+                <h3 class="text-lg font-bold mb-4">Agent Lifecycle State Machine</h3>
+                <div class="diagram-container">
+                    <div class="mermaid">
+stateDiagram-v2
+    [*] --> ReadConfig: Boot sequence starts
+    ReadConfig --> LoadAgents: Read CONTEXT + STATE
+    LoadAgents --> Execute: Agents activated
+    Execute --> Review: Task completed
+    Review --> UpdateState: Quality gate PASS
+    UpdateState --> [*]: STATE.md updated
+    
+    Review --> Blocked: Quality gate BLOCKED
+    Blocked --> Debug: Issue identified
+    Debug --> Execute: Fix applied + retry
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Point Workflow -->
+            <div class="mb-12">
+                <h3 class="text-lg font-bold mb-4">5 Core Workflows</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                        <div class="font-bold">1. Feature Development</div>
+                        <div class="text-sm text-slate-600 mt-2">Plan → Build → Review → Merge → Update STATE</div>
+                    </div>
+                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded">
+                        <div class="font-bold">2. Bug Fixing</div>
+                        <div class="text-sm text-slate-600 mt-2">Debug → Fix → Review → Merge → Update STATE</div>
+                    </div>
+                    <div class="bg-purple-50 border-l-4 border-purple-500 p-4 rounded">
+                        <div class="font-bold">3. System Design</div>
+                        <div class="text-sm text-slate-600 mt-2">Architecture → Tech Decisions → Schema → Setup</div>
+                    </div>
+                    <div class="bg-orange-50 border-l-4 border-orange-500 p-4 rounded">
+                        <div class="font-bold">4. Code Review</div>
+                        <div class="text-sm text-slate-600 mt-2">Quality Gates → Security → Approval</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Workflow -->
+            <div class="bg-slate-900 text-white p-6 rounded">
+                <h3 class="text-lg font-bold mb-4">Example: Create Todo Endpoint</h3>
+                <div class="space-y-3 text-sm font-mono">
+                    <div><span class="text-green-400">→</span> /plan "todo endpoints"</div>
+                    <div class="text-slate-400 ml-4">Planner: [ DB migration | Model | Route | Test | Deploy ]</div>
+                    
+                    <div><span class="text-green-400">→</span> /build</div>
+                    <div class="text-slate-400 ml-4">Engineer reads STATE (focus: DB migration)</div>
+                    <div class="text-slate-400 ml-4">Engineer creates: migrations/002_todos.sql</div>
+                    
+                    <div><span class="text-green-400">→</span> /review</div>
+                    <div class="text-slate-400 ml-4">Reviewer checks: ✓ Minimal ✓ Correct ✓ Necessary</div>
+                    <div class="text-slate-400 ml-4">Result: PASS</div>
+                    
+                    <div><span class="text-green-400">→</span> STATE.md updated</div>
+                    <div class="text-slate-400 ml-4">Current Focus → Model (next task)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. VS CODE / CURSOR INTEGRATION -->
+    <section id="integration" class="py-16 px-4 sm:px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">5. Integration: VS Code & Cursor</h2>
+
+            <!-- Tab Buttons -->
+            <div class="flex border-b border-slate-300 mb-6">
+                <button class="tab-button active" onclick="switchTab('cursor')">🐭 Cursor (Best)</button>
+                <button class="tab-button" onclick="switchTab('vscode')">⚙️ VS Code</button>
+                <button class="tab-button" onclick="switchTab('claude')">💬 Claude</button>
+            </div>
+
+            <!-- CURSOR Tab -->
+            <div id="cursor" class="tab-content active">
+                <h3 class="text-lg font-bold mb-4">Cursor: Optimal Integration</h3>
+                <div class="integration-step">
+                    <p class="font-bold mb-2">Why Cursor:</p>
+                    <ul class="text-sm space-y-1">
+                        <li>✓ @workspace context (@CONTEXT.md @STATE.md)</li>
+                        <li>✓ Chat persists in project folder</li>
+                        <li>✓ Creates/edits files directly</li>
+                        <li>✓ Terminal integration</li>
+                        <li>✓ Best for AI OS workflows</li>
+                    </ul>
+                </div>
+
+                <h4 class="font-bold mt-6 mb-3">Setup (5 Minutes):</h4>
+                <div class="code-block">
+# 1. Clone AI OS
+git clone https://github.com/samirsawarkar/ai-os .
+
+# 2. Open Cursor
+cursor .
+
+# 3. Create new chat (Cmd+L)
+
+# 4. Paste:
+@workspace
+
+Read @CONTEXT.md and @STATE.md
+
+Follow boot sequence from @AGENTS.md
+
+Then execute: /plan
+                </div>
+
+                <h4 class="font-bold mt-6 mb-3">Workflow (Ongoing):</h4>
+                <div class="space-y-2">
+                    <div class="bg-white border border-slate-300 p-3 rounded">
+                        <div class="font-mono text-sm">@workspace /plan "feature name"</div>
+                    </div>
+                    <div class="bg-white border border-slate-300 p-3 rounded">
+                        <div class="font-mono text-sm">@workspace /build</div>
+                    </div>
+                    <div class="bg-white border border-slate-300 p-3 rounded">
+                        <div class="font-mono text-sm">@workspace /review</div>
+                    </div>
+                    <div class="bg-white border border-slate-300 p-3 rounded">
+                        <div class="font-mono text-sm">@workspace /debug "bug description"</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VS CODE Tab -->
+            <div id="vscode" class="tab-content">
+                <h3 class="text-lg font-bold mb-4">VS Code + Copilot</h3>
+                <div class="integration-step">
+                    <p class="font-bold mb-2">Setup:</p>
+                    <ul class="text-sm space-y-1">
+                        <li>1. Install GitHub Copilot Chat extension</li>
+                        <li>2. Clone AI OS files into your project</li>
+                        <li>3. Open Copilot Chat (Cmd+Shift+I)</li>
+                    </ul>
+                </div>
+
+                <h4 class="font-bold mt-6 mb-3">Command Format:</h4>
+                <div class="code-block">
+@workspace
+
+Read @CONTEXT.md and @STATE.md
+
+Boot sequence from @AGENTS.md:
+1. Read all config files
+2. Activate agents
+3. Execute /plan
+
+Start with /plan
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-4 rounded">
+                    <p class="text-sm"><span class="font-bold">Note:</span> VS Code has less context than Cursor. May need to paste AGENTS.md manually.</p>
+                </div>
+            </div>
+
+            <!-- CLAUDE Tab -->
+            <div id="claude" class="tab-content">
+                <h3 class="text-lg font-bold mb-4">Claude Web (No Editor)</h3>
+                <div class="integration-step">
+                    <p class="font-bold mb-2">Setup:</p>
+                    <ul class="text-sm space-y-1">
+                        <li>1. Go to claude.ai</li>
+                        <li>2. Create new conversation</li>
+                        <li>3. Paste your project files</li>
+                    </ul>
+                </div>
+
+                <h4 class="font-bold mt-6 mb-3">Initial Message:</h4>
+                <div class="code-block">
+I am using AI OS framework.
+
+Here is my project setup:
+
+[PASTE CONTEXT.md]
+[PASTE STATE.md]
+[PASTE AGENTS.md]
+
+Follow boot sequence and run: /plan
+                </div>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 mt-4 rounded">
+                    <p class="text-sm"><span class="font-bold">Workflow:</span> Copy output → Paste to STATE.md → Save locally → Paste in next chat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. COMPLETE EXAMPLE -->
+    <section class="py-16 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8">6. Complete Example: REST API (5 Days)</h2>
+
+            <div class="diagram-container mb-8">
+                <div class="mermaid">
+gantt
+    title REST API Development Timeline
+    
+    section Day 1
+    Setup & DB :d1, 0, 1d
+    
+    section Day 2-3
+    Auth & Core :d2, 1d, 2d
+    
+    section Day 4
+    Hardening :d4, 3d, 1d
+    
+    section Day 5
+    Deploy :d5, 4d, 1d
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
+                    <h3 class="font-bold">Day 1: Foundation</h3>
+                    <div class="text-sm text-slate-700 mt-2">Agents: planner, architect, database</div>
+                    <div class="text-sm text-slate-600">Tasks: Schema → DB setup → Migrations</div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
+                    <h3 class="font-bold">Day 2-3: Core Features</h3>
+                    <div class="text-sm text-slate-700 mt-2">Agents: engineer, backend, api-designer</div>
+                    <div class="text-sm text-slate-600">Tasks: User model → Auth → Todo CRUD</div>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded">
+                    <h3 class="font-bold">Day 4: Hardening</h3>
+                    <div class="text-sm text-slate-700 mt-2">Agents: reviewer, security, logger</div>
+                    <div class="text-sm text-slate-600">Tasks: Security audit → Logging → Error handling</div>
+                </div>
+
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded">
+                    <h3 class="font-bold">Day 5: Deploy</h3>
+                    <div class="text-sm text-slate-700 mt-2">Agents: devops</div>
+                    <div class="text-sm text-slate-600">Tasks: Docker → ENV → Railway deploy</div>
+                    <div class="text-sm font-bold text-green-700 mt-2">✓ Live API</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="bg-slate-900 text-slate-300 py-12 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto text-sm">
+            <p class="mb-6">AI OS is a technical framework for structured AI-assisted development. Not a product. Educational documentation.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-white font-bold mb-2">Repository</div>
+                    <a href="https://github.com/samirsawarkar/ai-os" target="_blank" class="hover:text-blue-400 transition">GitHub</a>
+                </div>
+                <div>
+                    <div class="text-white font-bold mb-2">Files</div>
+                    <div>23 markdown files</div>
+                    <div>~500KB total</div>
+                </div>
+                <div>
+                    <div class="text-white font-bold mb-2">License</div>
+                    <div>MIT (Open Source)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+        mermaid.contentLoaded();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+item_code,description,qty,unit,category
+RM-001,Cold Rolled Steel Sheet 2mm,45.0,kg,mechanical
+RM-002,Aluminum Extrusion Profile 40x40,12.0,m,mechanical
+RM-003,Structural Angle Iron 50x50x5,8.0,kg,mechanical
+RM-004,MS Bracket,4,pcs,mechanical
+M-001,3-Phase Induction Motor 5.5kW,1,pcs,mechanical
+M-002,Gear Reducer i=10 90mm,1,pcs,mechanical
+PC-001,Contactor Schneider LC1D25,2,pcs,power
+PC-002,Miniature Circuit Breaker 10A,4,pcs,power
+PC-005,Emergency Stop Push-Button,3,pcs,power
+PC-003,PLC Siemens S7-1200 CPU 1214C,1,pcs,control
+PC-004,24V DC Power Supply 5A,1,pcs,power
+PC-006,Terminal Block 4mm,10,pcs,control
+PC-007,Relay 24V DC,2,pcs,control
+PY-001,Gate Driver IC HCPL-3120,6,pcs,power_electronics
+PY-002,N-Channel MOSFET IRF540N,12,pcs,power_electronics
+PY-003,Electrolytic Capacitor 2200uF 63V,8,pcs,power_electronics
+PY-004,Inductor 330uH 5A,4,pcs,power_electronics
+C-001,Encoder Omron E6B2 1000ppr,2,pcs,control
+C-002,Proximity Sensor 12mm NPN,5,pcs,control
+WR-001,PVC Cable 1.5mm2 Red,20.0,m,wiring
+WR-002,PVC Cable 1.5mm2 Black,20.0,m,wiring
+WR-003,Ferruled Wire Connector 1.5mm,200,pcs,wiring
+WR-004,Cable Duct 40x40mm,3.0,m,wiring
+EN-001,IP54 Metal Enclosure 600x400x200,1,pcs,enclosure
+EN-002,DIN Rail 35mm 1m,2,pcs,enclosure
+EN-003,Cable Gland M20,8,pcs,enclosure
+PC-008,Cooling Fan 120mm,1,pcs,cooling

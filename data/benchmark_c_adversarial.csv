@@ -1,0 +1,7 @@
+item_code,description,qty,unit,category,parent
+RM-099,Steel plate deliberately miscategorized line,1,kg,control,FINAL
+PC-099,PLC panel with breaker keyword noise,1,pcs,mechanical,FINAL
+X-001,Same code parent A,1,pcs,mechanical,SA-001
+X-001,Same code parent B,1,pcs,mechanical,SA-002
+SA-001,Spare hardware kit sub,1,unit,,FINAL
+SA-002,Spare hardware kit sub two,1,unit,,FINAL

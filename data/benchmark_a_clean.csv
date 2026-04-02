@@ -1,0 +1,4 @@
+item_code,description,qty,unit,category,parent
+RM-001,Steel plate 2mm,4,kg,mechanical,FINAL
+PC-001,Contactor 25A,1,pcs,power,FINAL
+WR-001,Cable 3C 2.5mm,10,m,wiring,FINAL

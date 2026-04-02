@@ -1,0 +1,9 @@
+item_code,description,qty,unit,category
+RM-001,Mild Steel Sheets (1.5mm),45,kg,mechanical
+RM-003,Copper Wiring (2.5mm),20,m,electrical
+RM-013,Paint & Primer (Industrial),2,ml,mechanical
+PC-006,"Circuit Breaker (1P, 20A)",12,units,power
+PC-001,3-Phase Contactor (63A),2,units,power
+PC-003,PLC (Compact 16 I/O),1,units,control
+CM-001,Fan,1,units,cooling
+CM-002,Heatsink,1,units,cooling

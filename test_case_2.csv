@@ -1,0 +1,8 @@
+item_code,description,qty,unit,category,parent
+PRD-001,Control Panel,1,unit,assembly,FINAL
+SA-001,Electrical Assembly,1,unit,assembly,PRD-001
+PC-001,MCB 20A,2,unit,power,SA-001
+PC-002,Contactor 63A,1,unit,power,SA-001
+RM-001,Copper Wire 2.5mm,10,m,electrical,SA-001
+RM-002,Paint White,1,L,consumable,PRD-001
+CM-001,Fan,1,unit,cooling,PRD-001

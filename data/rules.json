@@ -1,0 +1,134 @@
+{
+  "assembly_order": [
+    "CH-001",
+    "SA-001",
+    "SA-002",
+    "CM-001",
+    "UN-ASSY",
+    "UN-001"
+  ],
+  "assemblies": {
+    "CH-001": {
+      "name": "Chassis & Housing",
+      "level": 1
+    },
+    "SA-001": {
+      "name": "Power & Electrical",
+      "level": 1
+    },
+    "SA-002": {
+      "name": "Control & Sensing",
+      "level": 1
+    },
+    "CM-001": {
+      "name": "Cooling Module",
+      "level": 1
+    },
+    "UN-ASSY": {
+      "name": "Assembly — needs classification",
+      "level": 1
+    },
+    "UN-001": {
+      "name": "Unclassified / Pending Review",
+      "level": 1
+    }
+  },
+  "category_map": {
+    "mechanical": "CH-001",
+    "structural": "CH-001",
+    "power": "SA-001",
+    "electrical": "SA-001",
+    "control": "SA-002",
+    "plc": "SA-002",
+    "cooling": "CM-001",
+    "power_electronics": "SA-002",
+    "power-electronics": "SA-002",
+    "wiring": "SA-001",
+    "wire": "SA-001",
+    "enclosure": "CH-001"
+  },
+  "keywords": {
+    "CH-001": [
+      "assembly",
+      "bolt",
+      "enclosure",
+      "grease",
+      "kit",
+      "lubrication",
+      "nut",
+      "oil",
+      "paint",
+      "panel",
+      "pump",
+      "sheet",
+      "steel",
+      "washer"
+    ],
+    "SA-001": [
+      "16",
+      "16io",
+      "breaker",
+      "bus bar",
+      "busbar",
+      "cable",
+      "contactor",
+      "copper",
+      "io",
+      "logic",
+      "lubrication",
+      "mcb",
+      "power",
+      "programmable",
+      "relay",
+      "wire",
+      "zip tie"
+    ],
+    "SA-002": [
+      "capacitor",
+      "controller",
+      "encoder",
+      "inductor",
+      "label",
+      "mosfet",
+      "panel",
+      "pcb",
+      "plc",
+      "sensor",
+      "signal",
+      "sticker",
+      "sticker label",
+      "switch"
+    ],
+    "CM-001": [
+      "fan",
+      "cooling",
+      "heatsink",
+      "heat sink"
+    ],
+    "UN-ASSY": [],
+    "UN-001": []
+  },
+  "final_product": {
+    "code": "ICP-2400",
+    "name": "ICP-2400 Control Panel",
+    "level": 0
+  },
+  "transformations": {
+    "phantom_keywords": [
+      "kit",
+      "set",
+      "temp_assy"
+    ],
+    "consumable_keywords": [
+      "zip tie",
+      "cable tie",
+      "tie wrap",
+      "grease",
+      "oil",
+      "adhesive",
+      "paint",
+      "tie",
+      "wrap"
+    ]
+  }
+}

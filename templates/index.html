@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EBOM → MBOM Converter | Odoo Integration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117; --surface: #1a1d2e; --card: #20243a;
+      --accent: #6c63ff; --accent2: #00d4aa;
+      --text: #e2e8f0; --muted: #8b92b0; --danger: #ff6b6b; --success: #51cf66;
+      --border: rgba(108,99,255,.25);
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+    /* ── Nav ── */
+    nav { background: var(--surface); border-bottom: 1px solid var(--border);
+          padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem; }
+    nav h1 { font-size: 1.1rem; font-weight: 700; color: #fff; }
+    nav span { font-size: .75rem; color: var(--accent2); background: rgba(0,212,170,.12);
+               border-radius: 999px; padding: .2rem .7rem; }
+
+    /* ── Layout ── */
+    .container { max-width: 900px; margin: 3rem auto; padding: 0 1.5rem; }
+    h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: .4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 2.5rem; font-size: .95rem; }
+
+    /* ── Card ── */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 2rem; margin-bottom: 2rem; }
+    .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1.2rem; color: var(--accent2); }
+
+    /* ── Drop zone ── */
+    .drop-zone { border: 2px dashed var(--border); border-radius: 12px; padding: 3rem;
+                 text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: var(--accent); background: rgba(108,99,255,.05); }
+    .drop-zone .icon { font-size: 2.5rem; margin-bottom: .8rem; }
+    .drop-zone p { color: var(--muted); font-size: .9rem; }
+    .drop-zone input[type="file"] { display: none; }
+    #file-name { margin-top: .8rem; font-size: .85rem; color: var(--accent2); font-weight: 500; }
+
+    /* ── Button ── */
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.8rem;
+           border-radius: 10px; border: none; font-weight: 600; font-size: .9rem;
+           cursor: pointer; transition: opacity .2s, transform .1s; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { opacity: .88; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    .btn-block { width: 100%; justify-content: center; margin-top: 1.2rem; }
+
+    /* ── Flash ── */
+    .flash { padding: .9rem 1.2rem; border-radius: 10px; margin-bottom: 1.5rem; font-size: .9rem; }
+    .flash.danger { background: rgba(255,107,107,.12); border: 1px solid var(--danger); color: var(--danger); }
+
+    /* ── Info grid ── */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .info-item { background: var(--surface); border-radius: 10px; padding: 1rem; }
+    .info-item .label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .info-item .value { font-size: 1.2rem; font-weight: 700; margin-top: .2rem; color: var(--accent2); }
+
+    footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>⚙ EBOM → MBOM Converter</h1>
+    <span>Odoo ERP Integration</span>
+  </nav>
+
+  <div class="container">
+    <h2>Upload Engineering BOM</h2>
+    <p class="subtitle">Upload a CSV or JSON file — the system will classify items, build the MBOM hierarchy, and optionally push it to Odoo ERP.</p>
+
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in msgs %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="card">
+      <h3>📂 File Upload</h3>
+      <form method="POST" action="/convert" enctype="multipart/form-data" id="upload-form">
+        <label class="drop-zone" id="drop-zone" for="ebom_file">
+          <div class="icon">📄</div>
+          <p>Drag & drop your EBOM file here, or click to browse</p>
+          <p style="margin-top:.4rem; font-size:.8rem;">Accepted formats: <strong>.csv</strong> &nbsp;|&nbsp; <strong>.json</strong></p>
+          <div id="file-name"></div>
+          <input type="file" name="ebom_file" id="ebom_file" accept=".csv,.json" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn" disabled>
+          🚀 Convert to MBOM
+        </button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>📋 Expected CSV Format</h3>
+      <pre style="background:var(--surface);padding:1rem;border-radius:8px;font-size:.82rem;overflow:auto;color:var(--accent2);">item_code,description,qty,unit,category
+RM-001,Steel Sheet,45,kg,mechanical
+PC-001,Contactor 25A,2,pcs,power
+PC-003,PLC Siemens S7-1200,1,pcs,         ← category is optional</pre>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Level 0</div><div class="value">Final Product</div></div>
+      <div class="info-item"><div class="label">Level 1</div><div class="value">Assemblies</div></div>
+      <div class="info-item"><div class="label">Level 2</div><div class="value">Components</div></div>
+      <div class="info-item"><div class="label">Automation</div><div class="value">~80%</div></div>
+    </div>
+  </div>
+
+  <footer>EBOM → MBOM Conversion System &nbsp;|&nbsp; Final Year Project &nbsp;|&nbsp; Odoo ERP Integration</footer>
+
+  <script>
+    const input = document.getElementById('ebom_file');
+    const label = document.getElementById('file-name');
+    const btn   = document.getElementById('submit-btn');
+    const zone  = document.getElementById('drop-zone');
+
+    input.addEventListener('change', () => {
+      if (input.files.length) {
+        label.textContent = '✔ ' + input.files[0].name;
+        btn.disabled = false;
+      }
+    });
+
+    ['dragover','dragenter'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('drag-over'); }));
+    ['dragleave','drop'].forEach(e => zone.addEventListener(e, () => zone.classList.remove('drag-over')));
+    zone.addEventListener('drop', ev => {
+      ev.preventDefault();
+      input.files = ev.dataTransfer.files;
+      input.dispatchEvent(new Event('change'));
+    });
+  </script>
+</body>
+</html>

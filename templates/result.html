@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBOM Result | EBOM Converter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117; --surface: #1a1d2e; --card: #20243a; --card2: #252942;
+      --accent: #6c63ff; --accent2: #00d4aa; --amber: #ffc107;
+      --text: #e2e8f0; --muted: #8b92b0; --danger: #ff6b6b; --success: #51cf66;
+      --border: rgba(108,99,255,.2);
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+    nav { background: var(--surface); border-bottom: 1px solid var(--border);
+          padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem; }
+    nav h1 { font-size: 1.1rem; font-weight: 700; color: #fff; }
+    nav a { margin-left: auto; color: var(--accent2); font-size: .85rem; text-decoration: none;
+            border: 1px solid var(--accent2); border-radius: 8px; padding: .35rem .9rem; }
+    nav a:hover { background: rgba(0,212,170,.1); }
+
+    .container { max-width: 1100px; margin: 2.5rem auto; padding: 0 1.5rem; }
+
+    /* ── Stats bar ── */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1rem 1.2rem; }
+    .stat .label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .stat .value { font-size: 1.6rem; font-weight: 700; color: var(--accent2); margin-top: .15rem; }
+    .stat.warn .value { color: var(--amber); }
+
+    /* ── Section headers ── */
+    h2 { font-size: 1rem; font-weight: 600; color: var(--muted); text-transform: uppercase;
+         letter-spacing: .08em; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+
+    /* ── Product header ── */
+    .product-header { background: linear-gradient(135deg,#1a1d2e,#252942);
+                      border: 1px solid var(--accent); border-radius: 14px;
+                      padding: 1.4rem 1.8rem; margin-bottom: 2rem;
+                      display: flex; align-items: center; gap: 1.2rem; }
+    .product-header .badge { background: var(--accent); border-radius: 8px;
+                             padding: .3rem .8rem; font-size: .75rem; font-weight: 700; color: #fff; }
+    .product-header h3 { font-size: 1.25rem; font-weight: 700; }
+    .product-header span { font-size: .85rem; color: var(--muted); }
+
+    /* ── Assembly grid ── */
+    .assemblies { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 1.2rem; margin-bottom: 2rem; }
+    .assembly-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+                     overflow: hidden; transition: border-color .2s; }
+    .assembly-card:hover { border-color: var(--accent2); }
+    .assembly-card .asm-header { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border);
+                                  display: flex; align-items: center; gap: .8rem; }
+    .asm-badge { background: rgba(108,99,255,.18); color: var(--accent); border-radius: 8px;
+                 padding: .25rem .65rem; font-size: .72rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .asm-name { font-weight: 600; font-size: .95rem; }
+    .asm-count { margin-left: auto; font-size: .75rem; color: var(--muted); }
+
+    .comp-list { padding: .6rem 0; }
+    .comp-row { display: grid; grid-template-columns: auto 1fr auto;
+                align-items: center; gap: .6rem; padding: .5rem 1.2rem;
+                font-size: .82rem; border-bottom: 1px solid rgba(255,255,255,.04); }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-code { font-family: 'JetBrains Mono', monospace; font-size: .75rem;
+                 color: var(--accent2); background: rgba(0,212,170,.08);
+                 border-radius: 5px; padding: .15rem .45rem; }
+    .comp-desc { color: var(--text); }
+    .comp-qty { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+
+    /* ── ASCII tree ── */
+    .tree-panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+                  padding: 1.5rem; margin-bottom: 2rem; }
+    .tree-panel pre { font-family: 'JetBrains Mono', monospace; font-size: .8rem;
+                      color: var(--accent2); line-height: 1.7; overflow-x: auto; }
+
+    /* ── Odoo push ── */
+    .push-panel { background: linear-gradient(135deg,#1a1d2e,#252942);
+                  border: 1px solid var(--border); border-radius: 14px;
+                  padding: 1.8rem; margin-bottom: 2rem; }
+    .push-panel p { font-size: .9rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.8rem;
+           border-radius: 10px; border: none; font-weight: 600; font-size: .9rem;
+           cursor: pointer; transition: opacity .2s, transform .1s; font-family: inherit; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { opacity: .88; }
+    .btn-success { background: var(--success); color: #111; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    #push-status { margin-top: 1rem; font-size: .85rem; font-family: 'JetBrains Mono', monospace;
+                   display: none; padding: 1rem; border-radius: 8px; }
+    #push-status.ok { background: rgba(81,207,102,.1); color: var(--success); border: 1px solid rgba(81,207,102,.3); }
+    #push-status.err { background: rgba(255,107,107,.1); color: var(--danger); border: 1px solid rgba(255,107,107,.3); }
+
+    /* ── Misc ── */
+    .misc-card { background: rgba(255,193,7,.06); border: 1px solid rgba(255,193,7,.2);
+                 border-radius: 14px; padding: 1.2rem 1.5rem; margin-bottom: 2rem; }
+    .misc-card p { color: var(--amber); font-size: .85rem; margin-bottom: .8rem; }
+
+    footer { text-align: center; color: var(--muted); font-size: .8rem;
+             padding: 2rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>⚙ EBOM → MBOM Converter</h1>
+    <a href="/">← Upload New File</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- Stats Bar -->
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Product Code</div>
+        <div class="value" style="font-size:1.1rem;">{{ mbom.product_code }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Assemblies</div>
+        <div class="value">{{ mbom.summary.total_assemblies }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Components</div>
+        <div class="value">{{ mbom.summary.total_components }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Classified</div>
+        <div class="value">{{ report.accuracy_pct }}%</div>
+      </div>
+      {% if mbom.summary.unclassified_count > 0 %}
+      <div class="stat warn">
+        <div class="label">Unclassified</div>
+        <div class="value">{{ mbom.summary.unclassified_count }}</div>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Product Header -->
+    <div class="product-header">
+      <div class="badge">L0</div>
+      <div>
+        <h3>{{ mbom.product_name }}</h3>
+        <span>Final Product &nbsp;|&nbsp; {{ mbom.summary.total_assemblies }} assemblies &nbsp;|&nbsp; {{ mbom.summary.total_components }} components</span>
+      </div>
+    </div>
+
+    <!-- Assemblies -->
+    <h2>🔩 Manufacturing Assemblies (Level 1)</h2>
+    <div class="assemblies">
+      {% for asm in mbom.assemblies %}
+      <div class="assembly-card">
+        <div class="asm-header">
+          <span class="asm-badge">{{ asm.code }}</span>
+          <span class="asm-name">{{ asm.name }}</span>
+          <span class="asm-count">{{ asm.components | length }} items</span>
+        </div>
+        <div class="comp-list">
+          {% for comp in asm.components %}
+          <div class="comp-row">
+            <span class="comp-code">{{ comp.item_code }}</span>
+            <span class="comp-desc">{{ comp.description }}</span>
+            <span class="comp-qty">{{ comp.qty }} {{ comp.unit }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Unclassified -->
+    {% if mbom.unclassified %}
+    <div class="misc-card">
+      <p>⚠ {{ mbom.unclassified | length }} item(s) could not be mapped to an assembly. Review and add keywords to <code>data/rules.json</code>.</p>
+      {% for comp in mbom.unclassified %}
+      <div class="comp-row" style="border-bottom:1px solid rgba(255,255,255,.05);padding:.4rem 0;">
+        <span class="comp-code">{{ comp.item_code }}</span>
+        <span class="comp-desc" style="margin-left:.6rem;">{{ comp.description }}</span>
+        <span class="comp-qty" style="margin-left:auto;">{{ comp.qty }} {{ comp.unit }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ASCII Tree -->
+    <div class="tree-panel">
+      <h2>🌲 MBOM Hierarchy Tree</h2>
+      <pre id="ascii-tree">{{ ascii_tree }}</pre>
+    </div>
+
+    <!-- Odoo Push -->
+    <div class="push-panel">
+      <h2>🚀 Push to Odoo ERP</h2>
+      <p>Creates the final product, assembly BOMs, and all component lines in Odoo via the standard XML-RPC API (works on odoo.com). Requires <code>.env</code> credentials and the Manufacturing app on your database.</p>
+      <form id="push-form">
+        <input type="hidden" name="token" value="{{ token }}" />
+        <button type="submit" class="btn btn-primary" id="push-btn">⬆ Push MBOM to Odoo</button>
+      </form>
+      <div id="push-status"></div>
+    </div>
+
+  </div>
+
+  <footer>EBOM → MBOM Conversion System &nbsp;|&nbsp; Final Year Project</footer>
+
+  <script>
+    document.getElementById('push-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('push-btn');
+      const status = document.getElementById('push-status');
+      btn.disabled = true;
+      btn.textContent = '⏳ Pushing…';
+      status.style.display = 'none';
+
+      const formData = new FormData(this);
+      try {
+        const resp = await fetch('/push-to-odoo', { method: 'POST', body: formData });
+        const raw = await resp.text();
+        let data;
+        try {
+          data = JSON.parse(raw);
+        } catch {
+          status.style.display = 'block';
+          status.className = 'err';
+          status.textContent =
+            '✘ Server returned non-JSON (HTTP ' + resp.status + '). Check Flask logs. Body starts: ' +
+            raw.slice(0, 120).replace(/\s+/g, ' ');
+          btn.disabled = false;
+          btn.textContent = '⬆ Retry Push';
+          return;
+        }
+        status.style.display = 'block';
+        if (data.ok) {
+          status.className = 'ok';
+          const asm = data.summary.assemblies || [];
+          status.textContent =
+            `✔ Push successful!\n` +
+            `  Final Product id=${data.summary.product.id}  bom_id=${data.summary.product.bom_id}\n` +
+            asm.map(a => `  Assembly '${a.name}'  bom_id=${a.bom_id}  (${a.lines.length} lines)`).join('\n');
+          btn.textContent = '✔ Done';
+          btn.className = 'btn btn-success';
+        } else {
+          status.className = 'err';
+          status.textContent = '✘ Error: ' + (data.error || 'Unknown error');
+          btn.disabled = false;
+          btn.textContent = '⬆ Retry Push';
+        }
+      } catch (err) {
+        status.style.display = 'block';
+        status.className = 'err';
+        status.textContent = '✘ Network error: ' + err.message;
+        btn.disabled = false;
+        btn.textContent = '⬆ Retry Push';
+      }
+    });
+  </script>
+</body>
+</html>

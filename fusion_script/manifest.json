@@ -1,0 +1,15 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "c4e8f1a2-9b3d-4e6c-8d0f-1a2b3c4d5e6f",
+  "author": "Ebom_Mbom",
+  "description": {
+    "": "Send EBOM: flatten active assembly and POST to Flask /api/fusion/push-ebom → Odoo."
+  },
+  "version": "1.0.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true,
+  "iconFilename": "",
+  "script": "fusion_script.py"
+}

@@ -1,0 +1,61 @@
+item_code,description,qty,unit,category,parent
+PRD-CTRL-01,Industrial Control Panel 2400A,1,unit,assembly,FINAL
+SA-100,Control Panel Assy,1,unit,,PRD-CTRL-01
+SA-100,Ctrl Panel Assembly,1,pcs,mechanical,PRD-CTRL-01
+SA-101,Electrical Kit Set,1,unit,,SA-100
+SA-101,Elec Kit Bundle,1,pcs,,SA-100
+SA-102,Cooling Module Assy,1,unit,cooling,SA-100
+SA-103,Fastener Set Kit,1,unit,,SA-101
+SA-103,Fastener Kit,1,pcs,,SA-999
+
+PC-006,MCB 1P 20A,12,units,,SA-101
+PC-006,Miniature Circuit Breaker 20A,12,unit,power,SA-101
+PC-006,Breaker 1P 20A,10,pcs,electrical,SA-102
+
+PC-003,PLC Compact 16IO,1,unit,control,SA-101
+PC-003,Programmable Logic Controller 16 I/O,1,pcs,,SA-101
+PC-003,Controller 16 IO,2,units,mechanical,SA-102
+
+RM-001,Mild Steel Sheet 1.5mm,45,kg,mechanical,SA-100
+RM-001,MS Sheet 1.5 mm,45000,g,,SA-100
+RM-001,Mild Steel Plate,44,kg,electrical,SA-999
+
+RM-003,Copper Wire 2.5mm,20,m,electrical,SA-101
+RM-003,Copper Wiring 2.5 mm,20000,mm,,SA-101
+RM-003,Copper Cable,0.02,km,mechanical,SA-102
+
+RM-020,Bolt M8,10,pcs,,SA-103
+RM-020,Bolt M8 Hex,0.01,ton,mechanical,SA-103
+RM-020,Bolt M10,10,pcs,,SA-103
+
+RM-021,Nut M8,10,pcs,,SA-103
+RM-021,Nut M8 Hex,10,units,mechanical,SA-103
+RM-021,Nut M10,8,pcs,,SA-102
+
+RM-022,Washer M8,10,pcs,,SA-103
+RM-022,Washer 8mm,10,units,electrical,SA-103
+
+RM-030,Industrial Grease,1,L,,SA-102
+RM-030,Lubrication Oil,999,ml,mechanical,SA-102
+RM-030,Grease Heavy Duty,-1,L,,SA-101
+
+RM-040,Paint White,2,L,mechanical,SA-100
+RM-040,Paint & Primer White,2000,ml,,SA-100
+RM-040,Primer Coat,0,L,electrical,SA-100
+
+RM-050,Cable Tie Pack,5,pcs,,SA-101
+RM-050,Zip Tie,5,units,electrical,SA-101
+RM-050,Tie Wrap,5000,mm,,SA-102
+
+RM-060,Label Sticker,3,pcs,,SA-100
+RM-060,Sticker Label,3,units,mechanical,SA-100
+RM-060,Label Tag,3000,mm,,SA-999
+
+INT-001,Internal Ref Dummy,1,unit,,SA-101
+INT-001,Internal Code Ref,1,pcs,control,SA-102
+
+,Unknown Item Missing Code,5,pcs,,SA-100
+,No Code Item,0,unit,mechanical,SA-101
+
+PC-999,Unknown Device,999999,units,,SA-100
+PC-999,Unknown Device X,1,kg,electrical,SA-100
