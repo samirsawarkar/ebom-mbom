@@ -33,7 +33,23 @@ def test_missing_item_code_blocks(tmp_path):
     r = Convertor().convert(p)
     assert r.status == "BLOCKED"
     issues = (r.production_safety_report or {}).get("blocking_issues") or []
-    assert any(x.get("issue_type") == "missing_item_code" for x in issues)
+    miss = [x for x in issues if x.get("issue_type") == "missing_item_code"]
+    assert miss
+    assert "BOM position" in (miss[0].get("reason") or "")
+    assert "No code row" in (miss[0].get("reason") or "")
+
+
+def test_csv_accepts_part_number_column_alias(tmp_path):
+    p = tmp_path / "alias.csv"
+    p.write_text(
+        "part_number,description,qty,unit,category,parent\n"
+        "PRD-001,Main Product,1,pcs,mechanical,\n"
+        "SA-001,Sub Assembly,1,pcs,power,PRD-001\n"
+        "RM-001,Steel Sheet,10,kg,mechanical,SA-001\n",
+        encoding="utf-8",
+    )
+    r = Convertor().convert(p)
+    assert r.status == "PASS"
 
 
 def test_unclassifiable_quarantined():

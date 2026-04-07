@@ -12,11 +12,21 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
+
+def _env_strip(key: str, default: str = "") -> str:
+    raw = os.getenv(key, default)
+    if raw is None:
+        return default
+    return str(raw).strip()
+
+
 # ── Odoo connection ───────────────────────────────────────────────────────────
-ODOO_URL: str = os.getenv("ODOO_URL", "http://localhost:8069")
-ODOO_DB: str = os.getenv("ODOO_DB", "")
-ODOO_USER: str = os.getenv("ODOO_USER", "")
-ODOO_PASSWORD: str = os.getenv("ODOO_PASSWORD", "")
+ODOO_URL: str = _env_strip("ODOO_URL", "http://localhost:8069")
+ODOO_DB: str = _env_strip("ODOO_DB", "")
+ODOO_USER: str = _env_strip("ODOO_USER", "")
+ODOO_PASSWORD: str = _env_strip("ODOO_PASSWORD", "")
+# Odoo 19+ External JSON-2 API (Authorization: bearer …). When set, push uses JSON-2 instead of XML-RPC.
+ODOO_API_KEY: str = _env_strip("ODOO_API_KEY", "")
 DATA_DIR = BASE_DIR / "data"
 RULES_FILE = DATA_DIR / "rules.json"
 

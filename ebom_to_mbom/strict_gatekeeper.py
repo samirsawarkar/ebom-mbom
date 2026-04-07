@@ -361,15 +361,21 @@ def validate_ebom_strict(items: List[EBOMItem]) -> Dict[str, Any]:
     children_by_parent: Dict[str, Set[str]] = defaultdict(set)
     codes: Set[str] = set()
 
-    for it in items:
+    for pos, it in enumerate(items, start=1):
         code = (it.item_code or "").strip()
         if not code:
+            desc = (it.description or "").strip()
+            preview = (desc[:72] + "…") if len(desc) > 72 else desc
+            reason = f"item_code is mandatory (BOM position {pos}"
+            if preview:
+                reason += f", description {preview!r}"
+            reason += ")"
             _add_blocking(
                 blocking,
                 seen_b,
                 "",
                 "missing_item_code",
-                "item_code is mandatory",
+                reason,
             )
             continue
         codes.add(code)
@@ -619,15 +625,17 @@ def validate_ebom_strict(items: List[EBOMItem]) -> Dict[str, Any]:
                         "item does not trace to the single root product",
                     )
 
+        # Direct children of the root with no BOM children are common (paint, fans, buy parts).
+        # Odoo push groups lines by classification assemblies, not raw EBOM parent; do not ERP-block.
         direct_children = sorted(children_by_parent.get(root_code, set()))
         for child in direct_children:
             if not children_by_parent.get(child):
-                _add_blocking(
-                    blocking,
-                    seen_b,
+                _add_review(
+                    review,
+                    seen_r,
                     child,
                     "invalid_hierarchy_attachment",
-                    "component cannot directly attach to root product",
+                    "component attaches directly to root — verify routing; re-parent under a sub-assembly if shop floor requires it",
                 )
 
     status = "BLOCKED" if blocking else "PASS"

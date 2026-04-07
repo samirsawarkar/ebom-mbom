@@ -45,7 +45,9 @@ export function OdooPushSection(props: {
             ) : null}
           </p>
           <p className="mt-1 text-[11px] text-zinc-400 dark:text-zinc-500">
-            Primary action: toolbar <span className="font-medium">Push to Odoo</span> (same operation).
+            Primary action: toolbar <span className="font-medium">Push to Odoo</span> (same operation). The server
+            keeps the last conversion in memory only (lost after restart or a successful push); the UI may still
+            show your MBOM from this tab — a missing snapshot is re-synced from the grid when you push.
           </p>
           {blocked && props.phase === 'idle' ? (
             <div className="mt-3 space-y-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-800 ring-1 ring-red-100 dark:bg-red-950/35 dark:text-red-200 dark:ring-red-900/50">

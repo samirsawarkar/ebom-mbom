@@ -139,6 +139,7 @@ function MbomWorkspace({ ws, setWs }: { ws: Workspace; setWs: (w: Workspace) => 
     selectedIds,
     openLineSheetAtIssue,
     normUnitFocusTick,
+    rehydrateServerStore,
   } = useResolutionConsole()
 
   const [selectedPathKey, setSelectedPathKey] = useState<string | null>(null)
@@ -206,8 +207,8 @@ function MbomWorkspace({ ws, setWs }: { ws: Workspace; setWs: (w: Workspace) => 
   )
 
   const handlePush = useCallback(() => {
-    void odoo.push(ws.token)
-  }, [ws.token, odoo])
+    void odoo.push(ws.token, { rehydrateServerStore })
+  }, [ws.token, odoo, rehydrateServerStore])
 
   const onSelectNode = useCallback(
     (path: string[], node: HierarchyNode) => {

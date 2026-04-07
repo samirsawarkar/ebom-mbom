@@ -33,7 +33,8 @@ ALLOWED_EXTENSIONS = {".csv", ".json"}
 
 convertor = Convertor()
 
-# In-memory result store (keyed by session token; good enough for a single-user demo)
+# In-memory result store (keyed by session token). Lost on process restart; removed after a successful Odoo push.
+# The SPA keeps conversion in sessionStorage, so re-hydrate via POST /api/web/preview (same token + items) before push.
 _result_store: dict = {}
 
 
@@ -166,7 +167,16 @@ def push_to_odoo():
     token = request.form.get("token", "")
     result = _result_store.get(token)
     if not result:
-        return jsonify({"ok": False, "error": "Session expired. Please re-upload the file."}), 400
+        return jsonify(
+            {
+                "ok": False,
+                "code": "result_not_in_store",
+                "error": (
+                    "Server has no conversion for this token (Flask restart, successful push earlier, or new browser tab). "
+                    "The app will re-sync from your grid when possible; otherwise re-run conversion or re-upload."
+                ),
+            }
+        ), 400
 
     try:
         summary = convertor.push_to_odoo(result)

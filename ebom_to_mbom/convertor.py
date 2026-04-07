@@ -18,6 +18,44 @@ from .strict_gatekeeper import normalize_items_strict, validate_ebom_strict
 
 logger = logging.getLogger(__name__)
 
+# CSV / API rows may use alternate column names (Excel exports, PLM fields).
+_ITEM_CODE_KEYS = ("item_code", "part_number", "part_no", "sku", "code")
+
+
+def _normalized_field_map(d: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for k, v in d.items():
+        nk = str(k).strip().lstrip("\ufeff").lower().replace(" ", "_")
+        if nk not in out:
+            out[nk] = v
+    return out
+
+
+def _first_non_empty_str(norm: dict[str, Any], *candidates: str) -> str:
+    for c in candidates:
+        if c not in norm:
+            continue
+        v = norm[c]
+        if v is None:
+            continue
+        s = str(v).strip()
+        if s:
+            return s
+    return ""
+
+
+def _coalesce_present(norm: dict[str, Any], *candidates: str) -> Any:
+    for c in candidates:
+        if c not in norm:
+            continue
+        v = norm[c]
+        if v is None:
+            continue
+        if isinstance(v, str) and not v.strip():
+            continue
+        return v
+    return None
+
 
 def _log_high_severity_normalization_conflicts(normalization_report: dict[str, Any]) -> None:
     for c in (normalization_report or {}).get("notes") or []:
@@ -179,16 +217,30 @@ class Convertor:
             reader = csv.DictReader(f)
             for i, row in enumerate(reader, start=2):  # row 1 = header
                 try:
-                    parent_raw = row.get("parent", "")
-                    parent_val = parent_raw.strip() if isinstance(parent_raw, str) else ""
+                    norm = _normalized_field_map(row)
+                    parent_raw = _coalesce_present(norm, "parent") or ""
+                    parent_val = str(parent_raw).strip() if parent_raw is not None else ""
                     parent_opt = parent_val if parent_val else None
+                    item_code = _first_non_empty_str(norm, *_ITEM_CODE_KEYS)
+                    description = _first_non_empty_str(
+                        norm, "description", "desc", "name", "title"
+                    )
+                    qty_raw = _coalesce_present(norm, "qty", "quantity")
+                    unit_raw = _coalesce_present(norm, "unit", "uom", "units")
+                    if qty_raw is None:
+                        raise ValueError("missing qty")
+                    unit_s = str(unit_raw).strip() if unit_raw is not None else ""
+                    if not unit_s:
+                        raise ValueError("missing unit")
+                    cat_raw = norm.get("category")
+                    category = str(cat_raw).strip() if cat_raw is not None else ""
                     items.append(
                         EBOMItem(
-                            item_code=row["item_code"].strip(),
-                            description=row["description"].strip(),
-                            qty=float(row["qty"]),
-                            unit=row["unit"].strip(),
-                            category=row.get("category", "").strip(),
+                            item_code=item_code,
+                            description=description,
+                            qty=float(qty_raw),
+                            unit=unit_s,
+                            category=category,
                             parent=parent_opt,
                         )
                     )
@@ -210,15 +262,27 @@ class Convertor:
             if not isinstance(r, dict):
                 raise ValueError(f"Item {i}: expected object, got {type(r).__name__}")
             try:
-                pr = r.get("parent", "")
+                norm = _normalized_field_map(r)
+                pr = _coalesce_present(norm, "parent")
                 ps = str(pr).strip() if pr is not None else ""
+                item_code = _first_non_empty_str(norm, *_ITEM_CODE_KEYS)
+                description = _first_non_empty_str(
+                    norm, "description", "desc", "name", "title"
+                )
+                qty_raw = _coalesce_present(norm, "qty", "quantity")
+                if qty_raw is None:
+                    raise ValueError("missing qty")
+                unit_raw = _coalesce_present(norm, "unit", "uom", "units")
+                unit_s = (str(unit_raw).strip() if unit_raw is not None else "") or "pcs"
+                cat_raw = norm.get("category")
+                category = str(cat_raw).strip() if cat_raw is not None else ""
                 items.append(
                     EBOMItem(
-                        item_code=str(r["item_code"]).strip(),
-                        description=str(r["description"]).strip(),
-                        qty=float(r["qty"]),
-                        unit=(str(r.get("unit", "pcs")).strip() or "pcs"),
-                        category=str(r.get("category", "")).strip(),
+                        item_code=item_code,
+                        description=description,
+                        qty=float(qty_raw),
+                        unit=unit_s,
+                        category=category,
                         parent=ps if ps else None,
                     )
                 )

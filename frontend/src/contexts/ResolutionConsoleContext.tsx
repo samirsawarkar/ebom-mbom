@@ -68,6 +68,11 @@ export type ConsoleCtx = {
   openLineSheetAtIssue: (issueCode: string, rowIds: string[]) => void
   /** Incremented when the bulk unit target should receive focus (Mbom line sheet). */
   normUnitFocusTick: number
+  /**
+   * Re-run conversion for current rows and store on server (no history entry).
+   * Used when push fails because the server lost its in-memory snapshot.
+   */
+  rehydrateServerStore: () => Promise<boolean>
 }
 
 const Ctx = createContext<ConsoleCtx | null>(null)
@@ -146,26 +151,31 @@ export function ResolutionConsoleProvider({
   }, [])
 
   const runPreview = useCallback(
-    async (forRows: EbomGridRow[], recordHistory: boolean) => {
+    async (forRows: EbomGridRow[], recordHistory: boolean): Promise<boolean> => {
       setPreviewBusy(true)
       setPreviewError(null)
       const res = await previewEbomItems(token, rowsToPayload(forRows))
       setPreviewBusy(false)
       if (!res.ok || !res.conversion) {
         setPreviewError(res.error ?? 'Pipeline preview failed')
-        return
+        return false
       }
       setImpact({ lines: impactLines(prevConvRef.current, res.conversion, forRows) })
       prevConvRef.current = res.conversion
       setConversion(res.conversion)
       persistWorkspace(token, res.conversion, forRows)
       if (recordHistory) pushHistory('Pipeline sync', forRows)
+      return true
     },
     [token, pushHistory],
   )
 
   const runPreviewNow = useCallback(async () => {
     await runPreview(rows, true)
+  }, [rows, runPreview])
+
+  const rehydrateServerStore = useCallback(async () => {
+    return runPreview(rows, false)
   }, [rows, runPreview])
 
   useEffect(() => {
@@ -494,6 +504,7 @@ export function ResolutionConsoleProvider({
       focusLineSheetOnIssue,
       openLineSheetAtIssue,
       normUnitFocusTick,
+      rehydrateServerStore,
     }),
     [
       token,
@@ -534,6 +545,7 @@ export function ResolutionConsoleProvider({
       focusLineSheetOnIssue,
       openLineSheetAtIssue,
       normUnitFocusTick,
+      rehydrateServerStore,
       histTick,
     ],
   )

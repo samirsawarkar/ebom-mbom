@@ -31,6 +31,24 @@ def test_rule_unknown_unit_blocks():
     assert any(x["issue_type"] == "unknown_unit" for x in rep["blocking_issues"])
 
 
+def test_rule_direct_root_leaf_is_review_not_block():
+    """Buy parts / consumables on top-level product are normal in EBOM exports."""
+    rows = [
+        EBOMItem("PRD-001", "Main Product", 1, "pcs", "mechanical", None),
+        EBOMItem("SA-100", "Power Assembly", 1, "pcs", "power", "PRD-001"),
+        EBOMItem("RM-001", "Steel Sheet", 10, "kg", "mechanical", "SA-100"),
+        EBOMItem("RM-002", "Paint", 1, "L", "consumable", "PRD-001"),
+        EBOMItem("CM-001", "Fan", 1, "pcs", "cooling", "PRD-001"),
+    ]
+    norm, _ = normalize_items_strict(rows)
+    rep = validate_ebom_strict(norm)
+    assert rep["status"] == "PASS"
+    assert rep["block_erp"] is False
+    assert not any(x["issue_type"] == "invalid_hierarchy_attachment" for x in rep["blocking_issues"])
+    rev_types = {x["issue_type"] for x in rep["review_issues"]}
+    assert "invalid_hierarchy_attachment" in rev_types
+
+
 def test_rule_cross_parent_conflict_is_review_only():
     # Two sub-assemblies under root so RM-001 is never a direct child of root.
     rows = [

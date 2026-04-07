@@ -2,28 +2,78 @@ import { useCallback, useState } from 'react'
 
 export type PushPhase = 'idle' | 'loading' | 'success' | 'failed'
 
+export type OdooPushOptions = {
+  /**
+   * When the server no longer holds the conversion in RAM (restart, prior successful push),
+   * re-run preview for the current grid so /push-to-odoo can proceed; then push retries once.
+   */
+  rehydrateServerStore?: () => Promise<boolean>
+}
+
 export function useOdooPush() {
   const [phase, setPhase] = useState<PushPhase>('idle')
   const [message, setMessage] = useState<string>('')
 
-  const push = useCallback(async (token: string) => {
+  const push = useCallback(async (token: string, options?: OdooPushOptions) => {
     setPhase('loading')
     setMessage('')
-    const fd = new FormData()
-    fd.set('token', token)
-    try {
+
+    const postPush = async () => {
+      const fd = new FormData()
+      fd.set('token', token)
       const resp = await fetch('/push-to-odoo', { method: 'POST', body: fd })
       const raw = await resp.text()
-      let data: { ok?: boolean; error?: string; summary?: unknown }
+      let data: { ok?: boolean; error?: string; code?: string; summary?: unknown }
       try {
         data = JSON.parse(raw) as typeof data
       } catch {
+        return {
+          resp,
+          parseError: true as const,
+          raw,
+        }
+      }
+      return { resp, data, parseError: false as const, raw }
+    }
+
+    try {
+      let attempt = await postPush()
+      if ('parseError' in attempt && attempt.parseError) {
         setPhase('failed')
         setMessage(
-          `Server returned non-JSON (HTTP ${resp.status}). ${raw.slice(0, 200)}`,
+          `Server returned non-JSON (HTTP ${attempt.resp.status}). ${attempt.raw.slice(0, 200)}`,
         )
         return
       }
+      if (!('data' in attempt)) return
+
+      const missingStore =
+        !attempt.data.ok &&
+        attempt.resp.status === 400 &&
+        (attempt.data.code === 'result_not_in_store' ||
+          (attempt.data.error ?? '').includes('Server has no conversion'))
+
+      if (missingStore && options?.rehydrateServerStore) {
+        const ok = await options.rehydrateServerStore()
+        if (ok) {
+          attempt = await postPush()
+          if ('parseError' in attempt && attempt.parseError) {
+            setPhase('failed')
+            setMessage(
+              `Server returned non-JSON (HTTP ${attempt.resp.status}). ${attempt.raw.slice(0, 200)}`,
+            )
+            return
+          }
+        }
+      }
+
+      if (!('data' in attempt) || !attempt.data) {
+        setPhase('failed')
+        setMessage('Unknown response')
+        return
+      }
+
+      const { data } = attempt
       if (data.ok) {
         setPhase('success')
         setMessage(formatSuccessSummary(data.summary))
